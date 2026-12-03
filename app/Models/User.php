@@ -20,9 +20,11 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'nip',
         'email',
         'password',
         'role',
+        'is_active',
     ];
 
     /**
@@ -45,6 +47,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
     }
 
@@ -54,5 +57,34 @@ class User extends Authenticatable
     public function employee()
     {
         return $this->hasOne(Employee::class);
+    }
+
+    /**
+     * Unit kerja yang dikepalai oleh user ini (untuk Kepala Bidang).
+     */
+    public function headedUnits()
+    {
+        return $this->hasMany(Unit::class, 'kepala_user_id');
+    }
+
+    /**
+     * Daftar ID unit yang dikepalai oleh Kepala Bidang.
+     *
+     * @return array<int, int>
+     */
+    public function managedUnitIds(): array
+    {
+        return $this->headedUnits()->pluck('id')->all();
+    }
+
+    public function roleLabel(): string
+    {
+        return match ($this->role) {
+            'admin' => 'Administrator',
+            'kepala_bidang' => 'Kepala Bidang',
+            'kepala_dinas' => 'Kepala Dinas',
+            'pppk' => 'Pegawai PPPK',
+            default => ucfirst((string) $this->role),
+        };
     }
 }

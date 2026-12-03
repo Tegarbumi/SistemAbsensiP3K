@@ -28,12 +28,38 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // 1.1 Akun Kepala Dinas
+        $kepalaDinas = User::firstOrCreate(
+            ['email' => 'kadis@subang.go.id'],
+            [
+                'name' => 'Drs. Iwan Rudianto, M.Si.',
+                'password' => Hash::make('password'),
+                'role' => 'kepala_dinas',
+                'is_active' => true,
+                'email_verified_at' => now(),
+            ]
+        );
+
+        // 1.2 Akun Kepala Bidang
+        $kepalaBidang = User::firstOrCreate(
+            ['email' => 'kabid@subang.go.id'],
+            [
+                'name' => 'Drs. Dasman',
+                'nip' => '196902041994021001',
+                'password' => Hash::make('password'),
+                'role' => 'kepala_bidang',
+                'is_active' => true,
+                'email_verified_at' => now(),
+            ]
+        );
+
         // 2. Unit Kerja
         $unit = Unit::firstOrCreate(
             ['kode' => 'DISARPUS-SBG'],
             [
                 'nama' => 'Dinas Kearsipan dan Perpustakaan Kabupaten Subang',
                 'alamat' => 'Jl. MT Haryono No. 9, Karanganyar, Kec. Subang, Kabupaten Subang, Jawa Barat 41211',
+                'kepala_user_id' => $kepalaBidang->id,
                 'status' => true,
                 'is_dinas_lapangan' => false,
             ]

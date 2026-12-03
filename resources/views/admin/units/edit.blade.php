@@ -57,6 +57,25 @@
                         @enderror
                     </div>
 
+                    <!-- Kepala Bidang Penanggung Jawab -->
+                    <div>
+                        <label for="kepala_user_id" class="block text-sm font-semibold text-gray-700">
+                            Kepala Bidang Penanggung Jawab (Opsional)
+                        </label>
+                        <select name="kepala_user_id" id="kepala_user_id" class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm text-sm focus:border-indigo-500 focus:ring-indigo-500 @error('kepala_user_id') border-red-500 @enderror">
+                            <option value="">-- Belum Ditentukan --</option>
+                            @foreach($kepalaCandidates as $kabid)
+                                <option value="{{ $kabid->id }}" {{ (string)old('kepala_user_id', $unit->kepala_user_id) === (string)$kabid->id ? 'selected' : '' }}>
+                                    {{ $kabid->name }} ({{ $kabid->email }})
+                                </option>
+                            @endforeach
+                        </select>
+                        <p class="mt-1 text-xs text-gray-500">Akun dengan peran Kepala Bidang yang berwenang memverifikasi pengajuan dan memantau unit ini.</p>
+                        @error('kepala_user_id')
+                            <p class="mt-1 text-xs text-red-600 font-medium">{{ $message }}</p>
+                        @enderror
+                    </div>
+
                     <!-- Status -->
                     <div>
                         <label for="status" class="block text-sm font-semibold text-gray-700">

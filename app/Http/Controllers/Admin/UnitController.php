@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Unit;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -16,7 +17,7 @@ class UnitController extends Controller
      */
     public function index(Request $request): View
     {
-        $query = Unit::withCount(['employees', 'officeLocations']);
+        $query = Unit::with('kepala')->withCount(['employees', 'officeLocations']);
 
         // Filter pencarian (kode / nama)
         if ($search = $request->input('search')) {
@@ -50,7 +51,14 @@ class UnitController extends Controller
      */
     public function create(): View
     {
-        return view('admin.units.create');
+        $kepalaCandidates = User::where('role', 'kepala_bidang')
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get();
+
+        return view('admin.units.create', [
+            'kepalaCandidates' => $kepalaCandidates,
+        ]);
     }
 
     /**
@@ -62,6 +70,7 @@ class UnitController extends Controller
             'kode' => ['required', 'string', 'max:50', 'unique:units,kode'],
             'nama' => ['required', 'string', 'max:255'],
             'alamat' => ['nullable', 'string'],
+            'kepala_user_id' => ['nullable', 'exists:users,id'],
             'status' => ['required', 'in:0,1'],
             'is_dinas_lapangan' => ['nullable', 'boolean'],
         ], [
@@ -75,6 +84,7 @@ class UnitController extends Controller
             'kode' => strtoupper(trim($validated['kode'])),
             'nama' => trim($validated['nama']),
             'alamat' => $validated['alamat'] ? trim($validated['alamat']) : null,
+            'kepala_user_id' => $validated['kepala_user_id'] ?: null,
             'status' => (bool)$validated['status'],
             'is_dinas_lapangan' => $request->boolean('is_dinas_lapangan'),
         ]);
@@ -88,8 +98,14 @@ class UnitController extends Controller
      */
     public function edit(Unit $unit): View
     {
+        $kepalaCandidates = User::where('role', 'kepala_bidang')
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get();
+
         return view('admin.units.edit', [
             'unit' => $unit,
+            'kepalaCandidates' => $kepalaCandidates,
         ]);
     }
 
@@ -102,6 +118,7 @@ class UnitController extends Controller
             'kode' => ['required', 'string', 'max:50', Rule::unique('units', 'kode')->ignore($unit->id)],
             'nama' => ['required', 'string', 'max:255'],
             'alamat' => ['nullable', 'string'],
+            'kepala_user_id' => ['nullable', 'exists:users,id'],
             'status' => ['required', 'in:0,1'],
             'is_dinas_lapangan' => ['nullable', 'boolean'],
         ], [
@@ -115,6 +132,7 @@ class UnitController extends Controller
             'kode' => strtoupper(trim($validated['kode'])),
             'nama' => trim($validated['nama']),
             'alamat' => $validated['alamat'] ? trim($validated['alamat']) : null,
+            'kepala_user_id' => $validated['kepala_user_id'] ?: null,
             'status' => (bool)$validated['status'],
             'is_dinas_lapangan' => $request->boolean('is_dinas_lapangan'),
         ]);

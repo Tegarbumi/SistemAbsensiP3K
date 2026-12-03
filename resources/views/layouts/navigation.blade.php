@@ -29,6 +29,9 @@
                     @endif
 
                     @if(Auth::user()->role === 'admin')
+                        <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+                            {{ __('Kelola Akun') }}
+                        </x-nav-link>
                         <x-nav-link :href="route('admin.employees.index')" :active="request()->routeIs('admin.employees.*')">
                             {{ __('Kelola PPPK') }}
                         </x-nav-link>
@@ -55,6 +58,26 @@
                         </x-nav-link>
                         <x-nav-link :href="route('admin.leave-requests.index')" :active="request()->routeIs('admin.leave-requests.*')">
                             {{ __('Persetujuan Izin') }}
+                        </x-nav-link>
+                    @endif
+
+                    @if(in_array(Auth::user()->role, ['kepala_bidang', 'kepala_dinas']))
+                        @if(Auth::user()->role === 'kepala_bidang')
+                            <x-nav-link :href="route('admin.leave-requests.index')" :active="request()->routeIs('admin.leave-requests.*')">
+                                {{ __('Verifikasi Pengajuan') }}
+                            </x-nav-link>
+                        @endif
+                        <x-nav-link :href="route('admin.attendance-monitoring.index')" :active="request()->routeIs('admin.attendance-monitoring.*')">
+                            {{ __('Monitoring Absensi') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.gps-monitoring.index')" :active="request()->routeIs('admin.gps-monitoring.*')">
+                            {{ __('Monitoring GPS') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.recap.index')" :active="request()->routeIs('admin.recap.*')">
+                            {{ __('Rekap Absensi') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.reports.index')" :active="request()->routeIs('admin.reports.*')">
+                            {{ __('Laporan') }}
                         </x-nav-link>
                     @endif
                 </div>
@@ -152,6 +175,26 @@
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('admin.leave-requests.index')" :active="request()->routeIs('admin.leave-requests.*')">
                     {{ __('Persetujuan Izin') }}
+                </x-responsive-nav-link>
+            @endif
+
+            @if(in_array(Auth::user()->role, ['kepala_bidang', 'kepala_dinas']))
+                @if(Auth::user()->role === 'kepala_bidang')
+                    <x-responsive-nav-link :href="route('admin.leave-requests.index')" :active="request()->routeIs('admin.leave-requests.*')">
+                        {{ __('Verifikasi Pengajuan') }}
+                    </x-responsive-nav-link>
+                @endif
+                <x-responsive-nav-link :href="route('admin.attendance-monitoring.index')" :active="request()->routeIs('admin.attendance-monitoring.*')">
+                    {{ __('Monitoring Absensi') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.gps-monitoring.index')" :active="request()->routeIs('admin.gps-monitoring.*')">
+                    {{ __('Monitoring GPS') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.recap.index')" :active="request()->routeIs('admin.recap.*')">
+                    {{ __('Rekap Absensi') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.reports.index')" :active="request()->routeIs('admin.reports.*')">
+                    {{ __('Laporan') }}
                 </x-responsive-nav-link>
             @endif
         </div>

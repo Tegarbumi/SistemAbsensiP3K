@@ -17,10 +17,18 @@ class AttendanceMonitoringController extends Controller
      */
     public function index(Request $request): View
     {
+        $user = $request->user();
+        $isKabid = $user->role === 'kepala_bidang';
+        $managedUnitIds = $isKabid ? $user->managedUnitIds() : [];
+
         $selectedDate = $request->input('tanggal', Carbon::today()->toDateString());
 
         $query = Attendance::with(['employee.unit', 'employee.user', 'unit'])
             ->whereDate('tanggal', $selectedDate);
+
+        if ($isKabid) {
+            $query->whereHas('employee', fn ($q) => $q->whereIn('unit_id', $managedUnitIds));
+        }
 
         // Filter nama / NIP
         if ($search = $request->input('search')) {
@@ -47,6 +55,9 @@ class AttendanceMonitoringController extends Controller
 
         // Ringkasan untuk tanggal terpilih
         $baseQuery = Attendance::whereDate('tanggal', $selectedDate);
+        if ($isKabid) {
+            $baseQuery->whereHas('employee', fn ($q) => $q->whereIn('unit_id', $managedUnitIds));
+        }
         if ($unitId) {
             $baseQuery->whereHas('employee', function ($q) use ($unitId) {
                 $q->where('unit_id', $unitId);
@@ -65,7 +76,11 @@ class AttendanceMonitoringController extends Controller
         ];
 
         $attendances = $query->orderBy('jam_masuk', 'desc')->paginate(15)->withQueryString();
-        $units = Unit::where('status', true)->orderBy('nama', 'asc')->get();
+        $unitsQuery = Unit::where('status', true)->orderBy('nama', 'asc');
+        if ($isKabid) {
+            $unitsQuery->whereIn('id', $managedUnitIds);
+        }
+        $units = $unitsQuery->get();
 
         $formattedDate = Carbon::parse($selectedDate)->locale('id')->isoFormat('dddd, D MMMM Y');
 
@@ -81,10 +96,15 @@ class AttendanceMonitoringController extends Controller
     /**
      * Menampilkan detail absensi pegawai (selfie, GPS, peta).
      */
-    public function show(Attendance $attendance): View
+    public function show(Request $request, Attendance $attendance): View
     {
         $attendance->load(['employee.unit', 'employee.user', 'unit', 'locations']);
         $employee = $attendance->employee;
+
+        $user = $request->user();
+        if ($user->role === 'kepala_bidang' && !in_array($employee?->unit_id, $user->managedUnitIds(), true)) {
+            abort(403, 'Anda hanya dapat melihat detail presensi pegawai di unit kerja Anda.');
+        }
 
         // Ambil lokasi kantor acuan berdasarkan unit yang dipilih saat absen (atau fallback ke unit pegawai)
         $effectiveUnitId = $attendance->unit_id ?: $employee?->unit_id;

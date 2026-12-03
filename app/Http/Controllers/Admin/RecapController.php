@@ -14,15 +14,27 @@ class RecapController extends Controller
 {
     public function index(Request $request)
     {
+        $user = $request->user();
+        $isKabid = $user->role === 'kepala_bidang';
+        $managedUnitIds = $isKabid ? $user->managedUnitIds() : [];
+
         $selectedMonth = (int) $request->input('month', now()->month);
         $selectedYear = (int) $request->input('year', now()->year);
         $selectedUnitId = $request->input('unit_id');
         $selectedEmployeeId = $request->input('employee_id');
 
-        $units = Unit::orderBy('nama')->get();
+        $unitsQuery = Unit::orderBy('nama');
+        if ($isKabid) {
+            $unitsQuery->whereIn('id', $managedUnitIds);
+        }
+        $units = $unitsQuery->get();
 
         $employeeQuery = Employee::with(['unit'])
             ->where('status', true);
+
+        if ($isKabid) {
+            $employeeQuery->whereIn('unit_id', $managedUnitIds);
+        }
 
         if ($selectedUnitId) {
             $employeeQuery->where('unit_id', $selectedUnitId);
@@ -32,7 +44,11 @@ class RecapController extends Controller
             $employeeQuery->where('id', $selectedEmployeeId);
         }
 
-        $allEmployees = Employee::where('status', true)->orderBy('nama')->get();
+        $allEmployeesQuery = Employee::where('status', true)->orderBy('nama');
+        if ($isKabid) {
+            $allEmployeesQuery->whereIn('unit_id', $managedUnitIds);
+        }
+        $allEmployees = $allEmployeesQuery->get();
         $employees = $employeeQuery->orderBy('nama')->get();
 
         $startDate = Carbon::createFromDate($selectedYear, $selectedMonth, 1)->startOfDay();

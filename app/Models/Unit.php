@@ -10,9 +10,15 @@ class Unit extends Model
         'kode',
         'nama',
         'alamat',
+        'kepala_user_id',
         'status',
         'is_dinas_lapangan',
     ];
+
+    public function kepala()
+    {
+        return $this->belongsTo(User::class, 'kepala_user_id');
+    }
 
     public function employees()
     {

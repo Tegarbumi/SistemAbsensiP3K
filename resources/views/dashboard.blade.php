@@ -231,28 +231,42 @@
                 </div>
 
             @else
-                <!-- DASHBOARD ADMINISTRATOR -->
+                <!-- DASHBOARD ADMINISTRATOR / KEPALA BIDANG / KEPALA DINAS -->
                 <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 p-4 sm:p-6 md:p-8 shadow-xs transition-colors duration-200">
                     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-slate-200/80 dark:border-slate-700/80 mb-5 sm:mb-6">
                         <div>
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/60 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800/40">
                                 <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-                                Administrator Utama
+                                {{ Auth::user()->roleLabel() }}
                             </span>
                             <h3 class="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white mt-2 tracking-tight">
                                 Selamat Datang, {{ Auth::user()->name }}
                             </h3>
                             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                                Dinas Kearsipan dan Perpustakaan Pemerintah Kabupaten Subang
+                                @if(Auth::user()->role === 'kepala_bidang')
+                                    Unit Kerja: {{ !empty($managedUnits) ? implode(', ', $managedUnits) : 'Belum ada unit yang ditugaskan' }}
+                                @else
+                                    Dinas Kearsipan dan Perpustakaan Pemerintah Kabupaten Subang
+                                @endif
                             </p>
                         </div>
-                        <div class="w-full sm:w-auto">
-                            <a href="{{ route('admin.employees.index') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition">
-                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                                </svg>
-                                <span>Kelola Data PPPK</span>
-                            </a>
+                        <div class="w-full sm:w-auto flex flex-wrap gap-2">
+                            @if(Auth::user()->role === 'admin')
+                                <a href="{{ route('admin.employees.index') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                    </svg>
+                                    <span>Kelola Data PPPK</span>
+                                </a>
+                            @elseif(Auth::user()->role === 'kepala_bidang')
+                                <a href="{{ route('admin.leave-requests.index') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition">
+                                    <span>Verifikasi Pengajuan ({{ $adminStats['pengajuan_menunggu'] ?? 0 }})</span>
+                                </a>
+                            @else
+                                <a href="{{ route('admin.attendance-monitoring.index') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition">
+                                    <span>Monitoring Presensi</span>
+                                </a>
+                            @endif
                         </div>
                     </div>
 

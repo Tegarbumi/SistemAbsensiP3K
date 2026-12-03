@@ -110,26 +110,56 @@
                 </div>
 
                 @if($leaveRequest->status !== 'menunggu')
-                    <div class="pt-4 border-t border-gray-200 text-xs text-gray-500">
-                        <span>Diproses oleh: <strong>{{ $leaveRequest->approver?->name ?: 'Administrator' }}</strong></span> &bull;
-                        <span>Pada: <strong>{{ $leaveRequest->approved_at ? $leaveRequest->approved_at->locale('id')->isoFormat('D MMMM Y HH:mm') : '-' }} WIB</strong></span>
+                    <div class="pt-4 border-t border-gray-200 text-xs text-gray-600 space-y-1">
+                        <div>
+                            <span>Keputusan Kepala Bidang: <strong>{{ $leaveRequest->approver?->name ?: '-' }}</strong></span> &bull;
+                            <span>Pada: <strong>{{ $leaveRequest->approved_at ? $leaveRequest->approved_at->locale('id')->isoFormat('D MMMM Y HH:mm') : '-' }} WIB</strong></span>
+                        </div>
+                        @if($leaveRequest->rejection_reason)
+                            <div class="text-red-700">Alasan Penolakan: <strong>{{ $leaveRequest->rejection_reason }}</strong></div>
+                        @endif
                     </div>
-                @else
-                    <!-- Tombol Aksi Persetujuan -->
-                    <div class="flex items-center justify-end space-x-3 pt-4 border-t border-gray-200">
-                        <form action="{{ route('admin.leave-requests.reject', $leaveRequest) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin MENOLAK permohonan ini?');">
-                            @csrf
-                            @method('PATCH')
-                            <button type="submit" class="px-4 py-2 border border-red-300 text-red-700 hover:bg-red-50 rounded-lg text-sm font-semibold transition">
-                                Tolak Permohonan
-                            </button>
-                        </form>
+                @endif
 
-                        <form action="{{ route('admin.leave-requests.approve', $leaveRequest) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin MENYETUJUI permohonan ini? Data kehadiran akan otomatis dibuat/diperbarui.');">
+                @if($leaveRequest->checked_at)
+                    <div class="pt-2 text-xs text-indigo-700">
+                        <span>Diperiksa Administrator: <strong>{{ $leaveRequest->checker?->name ?: 'Administrator' }}</strong></span> &bull;
+                        <span>Pada: <strong>{{ $leaveRequest->checked_at->locale('id')->isoFormat('D MMMM Y HH:mm') }} WIB</strong></span>
+                    </div>
+                @endif
+
+                {{-- Aksi Kepala Bidang: Setujui / Tolak --}}
+                @if(Auth::user()->role === 'kepala_bidang' && $leaveRequest->status === 'menunggu')
+                    <div class="pt-4 border-t border-gray-200 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-end gap-3">
+                            <form action="{{ route('admin.leave-requests.reject', $leaveRequest) }}" method="POST" class="flex flex-col sm:flex-row gap-2 sm:items-center" onsubmit="return confirm('Apakah Anda yakin ingin MENOLAK permohonan ini?');">
+                                @csrf
+                                @method('PATCH')
+                                <input type="text" name="rejection_reason" placeholder="Alasan penolakan (opsional)..." class="rounded-lg border-gray-300 text-xs sm:w-64">
+                                <button type="submit" class="px-4 py-2 border border-red-300 text-red-700 hover:bg-red-50 rounded-lg text-sm font-semibold transition">
+                                    Tolak Permohonan
+                                </button>
+                            </form>
+
+                            <form action="{{ route('admin.leave-requests.approve', $leaveRequest) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin MENYETUJUI permohonan ini?');">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-semibold shadow transition">
+                                    Setujui Permohonan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @endif
+
+                {{-- Aksi Administrator: Periksa Kelengkapan & Catat ke Rekap --}}
+                @if(Auth::user()->role === 'admin' && $leaveRequest->status !== 'ditolak')
+                    <div class="flex items-center justify-end pt-4 border-t border-gray-200">
+                        <form action="{{ route('admin.leave-requests.check', $leaveRequest) }}" method="POST">
                             @csrf
                             @method('PATCH')
-                            <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-semibold shadow transition">
-                                Setujui Permohonan
+                            <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold shadow transition">
+                                {{ $leaveRequest->status === 'disetujui' ? 'Periksa & Catat ke Rekap Presensi' : 'Tandai Kelengkapan Berkas' }}
                             </button>
                         </form>
                     </div>

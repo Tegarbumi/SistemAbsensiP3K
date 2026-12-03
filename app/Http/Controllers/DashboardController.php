@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Attendance;
 use App\Models\Employee;
+use App\Models\LeaveRequest;
 use App\Models\Unit;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -57,8 +58,36 @@ class DashboardController extends Controller
             ]);
         }
 
-        // Statistik untuk Admin
         $today = Carbon::today();
+
+        if ($user->role === 'kepala_bidang') {
+            $managedUnitIds = $user->managedUnitIds();
+            $managedUnits = Unit::whereIn('id', $managedUnitIds)->pluck('nama')->all();
+
+            $kabidStats = [
+                'total_pppk' => Employee::whereIn('unit_id', $managedUnitIds)->count(),
+                'pppk_aktif' => Employee::whereIn('unit_id', $managedUnitIds)->where('status', true)->count(),
+                'total_unit' => count($managedUnitIds),
+                'hadir_hari_ini' => Attendance::whereDate('tanggal', $today)
+                    ->where('status', 'hadir')
+                    ->whereHas('employee', fn ($q) => $q->whereIn('unit_id', $managedUnitIds))
+                    ->count(),
+                'terlambat_hari_ini' => Attendance::whereDate('tanggal', $today)
+                    ->where('status', 'terlambat')
+                    ->whereHas('employee', fn ($q) => $q->whereIn('unit_id', $managedUnitIds))
+                    ->count(),
+                'pengajuan_menunggu' => LeaveRequest::where('status', 'menunggu')
+                    ->whereHas('employee', fn ($q) => $q->whereIn('unit_id', $managedUnitIds))
+                    ->count(),
+            ];
+
+            return view('dashboard', [
+                'adminStats' => $kabidStats,
+                'managedUnits' => $managedUnits,
+            ]);
+        }
+
+        // Statistik Global untuk Administrator dan Kepala Dinas
         $adminStats = [
             'total_pppk' => Employee::count(),
             'pppk_aktif' => Employee::where('status', true)->count(),

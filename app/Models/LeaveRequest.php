@@ -16,6 +16,9 @@ class LeaveRequest extends Model
         'status',
         'approved_by',
         'approved_at',
+        'checked_by',
+        'checked_at',
+        'rejection_reason',
     ];
 
     protected function casts(): array
@@ -24,6 +27,7 @@ class LeaveRequest extends Model
             'tanggal_mulai' => 'date',
             'tanggal_selesai' => 'date',
             'approved_at' => 'datetime',
+            'checked_at' => 'datetime',
         ];
     }
 
@@ -35,5 +39,10 @@ class LeaveRequest extends Model
     public function approver()
     {
         return $this->belongsTo(User::class, 'approved_by');
+    }
+
+    public function checker()
+    {
+        return $this->belongsTo(User::class, 'checked_by');
     }
 }

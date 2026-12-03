@@ -53,6 +53,17 @@
                     Data Master
                 </p>
                 <div class="space-y-1">
+                    <!-- Kelola Akun -->
+                    <a href="{{ route('admin.users.index') }}" 
+                       class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.users.*') ? 'bg-blue-50/90 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200/70 dark:border-blue-800/50 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800 font-medium' }}">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors {{ request()->routeIs('admin.users.*') ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-white dark:group-hover:bg-slate-700 group-hover:text-slate-800 dark:group-hover:text-slate-100 border border-slate-200/60 dark:border-slate-700/60' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </span>
+                        <span class="truncate">Kelola Akun</span>
+                    </a>
+
                     <!-- Kelola PPPK -->
                     <a href="{{ route('admin.employees.index') }}" 
                        class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.employees.*') ? 'bg-blue-50/90 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200/70 dark:border-blue-800/50 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800 font-medium' }}">
@@ -167,6 +178,114 @@
                             </svg>
                         </span>
                         <span class="truncate">Persetujuan Izin</span>
+                    </a>
+                </div>
+            </div>
+        @elseif(Auth::user()->role === 'kepala_bidang')
+            <!-- KEPALA BIDANG MENU (Unit Scope) -->
+            <div>
+                <p class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">Menu Utama</p>
+                <div class="space-y-1">
+                    <a href="{{ route('dashboard') }}" class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('dashboard') ? 'bg-blue-50/90 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200/70' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/70 font-medium' }}">
+                        <span class="truncate">Dashboard Unit</span>
+                    </a>
+                    <a href="{{ route('admin.leave-requests.index') }}" class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.leave-requests.*') ? 'bg-blue-50/90 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200/70' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/70 font-medium' }}">
+                        <span class="truncate">Verifikasi Pengajuan</span>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <p class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">Monitoring & Laporan Unit</p>
+                <div class="space-y-1">
+                    <a href="{{ route('admin.attendance-monitoring.index') }}" class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.attendance-monitoring.*') ? 'bg-blue-50/90 text-blue-700 font-semibold border border-blue-200/70' : 'text-slate-600 hover:bg-slate-100/70 font-medium' }}">
+                        <span class="truncate">Presensi Harian</span>
+                    </a>
+                    <a href="{{ route('admin.gps-monitoring.index') }}" class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.gps-monitoring.*') ? 'bg-blue-50/90 text-blue-700 font-semibold border border-blue-200/70' : 'text-slate-600 hover:bg-slate-100/70 font-medium' }}">
+                        <span class="truncate">Peta Sebaran GPS</span>
+                    </a>
+                    <a href="{{ route('admin.recap.index') }}" class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.recap.*') ? 'bg-blue-50/90 text-blue-700 font-semibold border border-blue-200/70' : 'text-slate-600 hover:bg-slate-100/70 font-medium' }}">
+                        <span class="truncate">Rekap Kehadiran</span>
+                    </a>
+                    <a href="{{ route('admin.reports.index') }}" class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.reports.*') ? 'bg-blue-50/90 text-blue-700 font-semibold border border-blue-200/70' : 'text-slate-600 hover:bg-slate-100/70 font-medium' }}">
+                        <span class="truncate">Laporan Presensi</span>
+                    </a>
+                </div>
+            </div>
+        @elseif(Auth::user()->role === 'kepala_dinas')
+            <!-- KEPALA DINAS MENU (Read-Only Global) -->
+            <!-- SECTION: UTAMA -->
+            <div>
+                <p class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
+                    Menu Utama
+                </p>
+                <div class="space-y-1">
+                    <a href="{{ route('dashboard') }}" 
+                       class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('dashboard') ? 'bg-blue-50/90 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200/70 dark:border-blue-800/50 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800 font-medium' }}">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors {{ request()->routeIs('dashboard') ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-white dark:group-hover:bg-slate-700 group-hover:text-slate-800 dark:group-hover:text-slate-100 border border-slate-200/60 dark:border-slate-700/60' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                        </span>
+                        <span class="truncate">Dashboard Pimpinan</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- SECTION: MONITORING PRESENSI -->
+            <div>
+                <p class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
+                    Monitoring & Supervisi
+                </p>
+                <div class="space-y-1">
+                    <!-- Monitoring Absensi -->
+                    <a href="{{ route('admin.attendance-monitoring.index') }}" 
+                       class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.attendance-monitoring.*') ? 'bg-blue-50/90 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200/70 dark:border-blue-800/50 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800 font-medium' }}">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors {{ request()->routeIs('admin.attendance-monitoring.*') ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-white dark:group-hover:bg-slate-700 group-hover:text-slate-800 dark:group-hover:text-slate-100 border border-slate-200/60 dark:border-slate-700/60' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                            </svg>
+                        </span>
+                        <span class="truncate">Presensi Harian</span>
+                    </a>
+
+                    <!-- Monitoring GPS -->
+                    <a href="{{ route('admin.gps-monitoring.index') }}" 
+                       class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.gps-monitoring.*') ? 'bg-blue-50/90 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200/70 dark:border-blue-800/50 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800 font-medium' }}">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors {{ request()->routeIs('admin.gps-monitoring.*') ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-white dark:group-hover:bg-slate-700 group-hover:text-slate-800 dark:group-hover:text-slate-100 border border-slate-200/60 dark:border-slate-700/60' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                            </svg>
+                        </span>
+                        <span class="truncate">Peta Sebaran GPS</span>
+                    </a>
+
+                    <!-- Rekap Absensi -->
+                    <a href="{{ route('admin.recap.index') }}" 
+                       class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.recap.*') ? 'bg-blue-50/90 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200/70 dark:border-blue-800/50 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800 font-medium' }}">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors {{ request()->routeIs('admin.recap.*') ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-white dark:group-hover:bg-slate-700 group-hover:text-slate-800 dark:group-hover:text-slate-100 border border-slate-200/60 dark:border-slate-700/60' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </span>
+                        <span class="truncate">Rekap Kehadiran</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- SECTION: LAPORAN -->
+            <div>
+                <p class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
+                    Laporan
+                </p>
+                <div class="space-y-1">
+                    <a href="{{ route('admin.reports.index') }}" 
+                       class="group flex items-center gap-3 px-2.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('admin.reports.*') ? 'bg-blue-50/90 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200/70 dark:border-blue-800/50 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800 font-medium' }}">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors {{ request()->routeIs('admin.reports.*') ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-white dark:group-hover:bg-slate-700 group-hover:text-slate-800 dark:group-hover:text-slate-100 border border-slate-200/60 dark:border-slate-700/60' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </span>
+                        <span class="truncate">Laporan Presensi (PDF/Excel)</span>
                     </a>
                 </div>
             </div>

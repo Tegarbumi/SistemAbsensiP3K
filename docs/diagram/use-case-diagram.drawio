@@ -1,0 +1,103 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="use-case-absensi-pppk" name="Use Case Diagram">
+    <mxGraphModel dx="2370" dy="1435" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="shape=mxgraph.sysml.package;labelX=130;align=left;spacingLeft=10;html=1;overflow=fill;whiteSpace=wrap;fontSize=21;fontStyle=1;verticalAlign=top;spacingTop=5;" value="" vertex="1">
+          <mxGeometry height="1080" width="700" x="250" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_pppk" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=21;fontStyle=1;" value="Pegawai PPPK" vertex="1">
+          <mxGeometry height="70" width="40" x="90" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=21;fontStyle=1;" value="Administrator" vertex="1">
+          <mxGeometry height="70" width="40" x="1080" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_kepala_dinas" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=21;fontStyle=1;" value="Pimpinan" vertex="1">
+          <mxGeometry height="70" width="40" x="1080" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="srs001" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=21;" value="&lt;br&gt;Autentikasi Pengguna&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="230" x="485" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="srs002" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=21;" value="Dashboard" vertex="1">
+          <mxGeometry height="80" width="230" x="485" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="srs005" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=21;" value="Presensi Harian" vertex="1">
+          <mxGeometry height="80" width="230" x="490" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="srs006" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=21;" value="Riwayat Presensi Pribadi" vertex="1">
+          <mxGeometry height="75" width="230" x="490" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="srs007" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=21;" value="Kelola Pengajuan&lt;br&gt;(Izin / Sakit / Cuti)" vertex="1">
+          <mxGeometry height="80" width="230" x="490" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="srs003" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=21;" value="Kelola Data Pegawai&lt;br&gt;&amp;amp; Unit Kerja" vertex="1">
+          <mxGeometry height="80" width="230" x="485" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="srs004" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=21;" value="Kelola Jam Kerja&lt;br&gt;&amp;amp; Geofencing" vertex="1">
+          <mxGeometry height="80" width="230" x="485" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="srs008" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=21;" value="Monitoring Presensi&lt;br&gt;(Tabel &amp;amp; Peta GPS)" vertex="1">
+          <mxGeometry height="80" width="230" x="485" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="srs009" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=21;" value="Laporan Presensi&lt;br&gt;(PDF &amp;amp; Excel)" vertex="1">
+          <mxGeometry height="80" width="230" x="485" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="ap01" edge="1" parent="1" source="actor_pppk" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;" target="srs001">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ap02" edge="1" parent="1" source="actor_pppk" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;" target="srs002">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ap05" edge="1" parent="1" source="actor_pppk" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;" target="srs005">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ap06" edge="1" parent="1" source="actor_pppk" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;" target="srs006">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ap07" edge="1" parent="1" source="actor_pppk" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;" target="srs007">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa01" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;" target="srs001">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1079.61" y="293.68" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aa02" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;exitX=0;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;" target="srs002">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa03" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;exitX=0;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;" target="srs003">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa04" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;exitX=0;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;" target="srs004">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa07" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;entryX=0.972;entryY=0.387;entryDx=0;entryDy=0;entryPerimeter=0;" target="srs007">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1079.61" y="293.89" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aa08" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;exitX=0;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.983;entryY=0.37;entryDx=0;entryDy=0;entryPerimeter=0;" target="srs008">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa09" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;exitX=0;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="srs009">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="akd01" edge="1" parent="1" source="actor_kepala_dinas" style="endArrow=none;html=1;strokeWidth=1.5;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=21;" target="srs001">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="akd02" edge="1" parent="1" source="actor_kepala_dinas" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;entryX=0.951;entryY=0.74;entryDx=0;entryDy=0;entryPerimeter=0;" target="srs002">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="akd08" edge="1" parent="1" source="actor_kepala_dinas" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;entryX=0.99;entryY=0.412;entryDx=0;entryDy=0;entryPerimeter=0;" target="srs008">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="akd09" edge="1" parent="1" source="actor_kepala_dinas" style="endArrow=none;html=1;strokeWidth=1.5;fontSize=21;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="srs009">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

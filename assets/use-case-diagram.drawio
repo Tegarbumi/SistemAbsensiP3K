@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-11-12T03:00:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="use-case-absensi-pppk" name="Use Case Diagram">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" value="Sistem Informasi Absensi Pegawai P3K&#10;Dinas Kearsipan dan Perpustakaan Kab. Subang" style="shape=mxgraph.sysml.package;labelX=130;align=left;spacingLeft=10;html=1;overflow=fill;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#333333;fontColor=#1a365d;fontSize=13;fontStyle=1;verticalAlign=top;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="250" y="40" width="700" height="870" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_pppk" value="Pegawai PPPK" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="390" width="40" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_admin" value="Administrator" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="390" width="40" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="srs001" value="SRS-001&#10;Autentikasi Pengguna&#10;(Login &amp; Logout)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="70" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="srs002" value="SRS-002&#10;Dashboard&#10;(Rekap &amp; Statistik)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="190" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="srs005" value="SRS-005&#10;Presensi Harian&#10;(Check-In &amp; Check-Out)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="290" y="340" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="srs006" value="SRS-006&#10;Riwayat Presensi Pribadi" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="290" y="480" width="230" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="srs007" value="SRS-007&#10;Kelola Pengajuan&#10;(Izin / Sakit / Cuti)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="700" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="srs003" value="SRS-003&#10;Kelola Data Pegawai&#10;&amp; Unit Kerja" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="310" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="srs004" value="SRS-004&#10;Kelola Jam Kerja&#10;&amp; Geofencing" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="430" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="srs008" value="SRS-008&#10;Kelola Presensi&#10;(Monitoring &amp; Peta)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="555" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="srs009" value="SRS-009&#10;Laporan Presensi&#10;(PDF &amp; Excel)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="630" y="800" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ap01" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;" edge="1" source="actor_pppk" target="srs001" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ap02" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;" edge="1" source="actor_pppk" target="srs002" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ap05" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;" edge="1" source="actor_pppk" target="srs005" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ap06" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;" edge="1" source="actor_pppk" target="srs006" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ap07" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;" edge="1" source="actor_pppk" target="srs007" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa01" style="endArrow=none;html=1;strokeColor=#82b366;strokeWidth=1.5;" edge="1" source="actor_admin" target="srs001" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa02" style="endArrow=none;html=1;strokeColor=#82b366;strokeWidth=1.5;" edge="1" source="actor_admin" target="srs002" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa03" style="endArrow=none;html=1;strokeColor=#82b366;strokeWidth=1.5;" edge="1" source="actor_admin" target="srs003" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa04" style="endArrow=none;html=1;strokeColor=#82b366;strokeWidth=1.5;" edge="1" source="actor_admin" target="srs004" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa07" style="endArrow=none;html=1;strokeColor=#82b366;strokeWidth=1.5;" edge="1" source="actor_admin" target="srs007" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa08" style="endArrow=none;html=1;strokeColor=#82b366;strokeWidth=1.5;" edge="1" source="actor_admin" target="srs008" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aa09" style="endArrow=none;html=1;strokeColor=#82b366;strokeWidth=1.5;" edge="1" source="actor_admin" target="srs009" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Keterangan Warna:&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#6c8ebf&quot;&gt;■&lt;/span&gt; Khusus Pegawai PPPK&lt;br&gt;&lt;span style=&quot;color:#82b366&quot;&gt;■&lt;/span&gt; Khusus Administrator&lt;br&gt;&lt;span style=&quot;color:#9673a6&quot;&gt;■&lt;/span&gt; Bersama (Admin &amp; Pegawai)" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=11;fontColor=#333333;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="40" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="USE CASE DIAGRAM&#10;Sistem Informasi Absensi Pegawai P3K&#10;Dinas Kearsipan dan Perpustakaan Kabupaten Subang" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontStyle=1;fontColor=#1a365d;" vertex="1" parent="1">
+          <mxGeometry x="350" y="930" width="500" height="55" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

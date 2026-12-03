@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Attendance;
+use App\Models\AuditLog;
 use App\Models\LeaveRequest;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
@@ -15,27 +16,36 @@ use Illuminate\View\View;
 class LeaveRequestController extends Controller
 {
     /**
-     * Menampilkan daftar semua pengajuan izin / sakit PPPK.
+     * Menampilkan daftar pengajuan izin / sakit / cuti PPPK.
+     * Kepala Bidang hanya melihat pengajuan pada unit yang dikepalainya.
      */
     public function index(Request $request): View
     {
-        $query = LeaveRequest::with(['employee.unit', 'approver']);
+        $user = $request->user();
+        $isKabid = $user->role === 'kepala_bidang';
+        $managedUnitIds = $isKabid ? $user->managedUnitIds() : [];
 
-        // Filter status (menunggu / disetujui / ditolak)
+        $query = LeaveRequest::with(['employee.unit', 'approver', 'checker']);
+        $summaryBase = LeaveRequest::query();
+
+        if ($isKabid) {
+            $filterUnit = fn ($q) => $q->whereIn('unit_id', $managedUnitIds);
+            $query->whereHas('employee', $filterUnit);
+            $summaryBase->whereHas('employee', $filterUnit);
+        }
+
         if ($status = $request->input('status')) {
             if ($status !== 'all') {
                 $query->where('status', $status);
             }
         }
 
-        // Filter jenis (izin / sakit / cuti / dinas)
         if ($jenis = $request->input('jenis')) {
             if ($jenis !== 'all') {
                 $query->where('jenis', $jenis);
             }
         }
 
-        // Filter pencarian nama pegawai / NIP
         if ($search = $request->input('search')) {
             $query->whereHas('employee', function ($q) use ($search) {
                 $q->where('nama', 'like', "%{$search}%")
@@ -44,10 +54,10 @@ class LeaveRequestController extends Controller
         }
 
         $summary = [
-            'total' => LeaveRequest::count(),
-            'menunggu' => LeaveRequest::where('status', 'menunggu')->count(),
-            'disetujui' => LeaveRequest::where('status', 'disetujui')->count(),
-            'ditolak' => LeaveRequest::where('status', 'ditolak')->count(),
+            'total' => (clone $summaryBase)->count(),
+            'menunggu' => (clone $summaryBase)->where('status', 'menunggu')->count(),
+            'disetujui' => (clone $summaryBase)->where('status', 'disetujui')->count(),
+            'ditolak' => (clone $summaryBase)->where('status', 'ditolak')->count(),
         ];
 
         $leaveRequests = $query->orderByRaw("CASE WHEN status = 'menunggu' THEN 1 ELSE 2 END")
@@ -62,11 +72,18 @@ class LeaveRequestController extends Controller
     }
 
     /**
-     * Menampilkan detail permohonan izin / sakit.
+     * Menampilkan detail permohonan izin / sakit / cuti.
      */
-    public function show(LeaveRequest $leaveRequest): View
+    public function show(Request $request, LeaveRequest $leaveRequest): View
     {
-        $leaveRequest->load(['employee.unit', 'approver']);
+        $leaveRequest->load(['employee.unit', 'approver', 'checker']);
+
+        $user = $request->user();
+        if ($user->role === 'kepala_bidang') {
+            if (!in_array($leaveRequest->employee?->unit_id, $user->managedUnitIds(), true)) {
+                abort(403, 'Anda hanya dapat mengakses pengajuan pegawai di unit kerja Anda.');
+            }
+        }
 
         return view('admin.leave-requests.show', [
             'leaveRequest' => $leaveRequest,
@@ -74,86 +91,135 @@ class LeaveRequestController extends Controller
     }
 
     /**
-     * Menyetujui pengajuan izin dan membuat / memperbarui record kehadiran di tabel attendances.
+     * Kepala Bidang menyetujui pengajuan pegawai di unitnya.
      */
-    public function approve(LeaveRequest $leaveRequest): RedirectResponse
+    public function approve(Request $request, LeaveRequest $leaveRequest): RedirectResponse
     {
-        DB::transaction(function () use ($leaveRequest) {
-            $leaveRequest->update([
-                'status' => 'disetujui',
-                'approved_by' => auth()->id(),
-                'approved_at' => Carbon::now(),
-            ]);
+        $user = $request->user();
+        $leaveRequest->loadMissing('employee');
 
-            // Sinkronkan ke tabel attendances untuk setiap tanggal dalam rentang
-            $period = CarbonPeriod::create($leaveRequest->tanggal_mulai, $leaveRequest->tanggal_selesai);
+        if (!in_array($leaveRequest->employee?->unit_id, $user->managedUnitIds(), true)) {
+            abort(403, 'Anda hanya berwenang menyetujui pengajuan pegawai di unit kerja Anda.');
+        }
 
-            foreach ($period as $date) {
-                $tanggalStr = $date->toDateString();
+        $leaveRequest->update([
+            'status' => 'disetujui',
+            'approved_by' => $user->id,
+            'approved_at' => Carbon::now(),
+            'rejection_reason' => null,
+        ]);
 
-                $attendance = Attendance::where('employee_id', $leaveRequest->employee_id)
-                    ->whereDate('tanggal', $tanggalStr)
-                    ->first();
-
-                $keteranganText = ucfirst($leaveRequest->jenis) . ' (' . $leaveRequest->alasan . ')';
-
-                if ($attendance) {
-                    $attendance->update([
-                        'status' => $leaveRequest->jenis,
-                        'keterangan' => $keteranganText,
-                    ]);
-                } else {
-                    Attendance::create([
-                        'employee_id' => $leaveRequest->employee_id,
-                        'tanggal' => $tanggalStr,
-                        'status' => $leaveRequest->jenis,
-                        'keterangan' => $keteranganText,
-                    ]);
-                }
-            }
-
-            // Audit Trail log
-            \App\Models\AuditLog::record(
-                auth()->id(),
-                'approve_leave',
-                LeaveRequest::class,
-                $leaveRequest->id,
-                [
-                    'employee_id' => $leaveRequest->employee_id,
-                    'jenis' => $leaveRequest->jenis,
-                    'periode' => $leaveRequest->tanggal_mulai->format('Y-m-d') . ' s/d ' . $leaveRequest->tanggal_selesai->format('Y-m-d'),
-                ]
-            );
-        });
+        AuditLog::record(
+            $user->id,
+            'approve_leave',
+            LeaveRequest::class,
+            $leaveRequest->id,
+            [
+                'employee_id' => $leaveRequest->employee_id,
+                'jenis' => $leaveRequest->jenis,
+                'periode' => $leaveRequest->tanggal_mulai->format('Y-m-d') . ' s/d ' . $leaveRequest->tanggal_selesai->format('Y-m-d'),
+            ]
+        );
 
         return redirect()->back()
-            ->with('success', 'Permohonan ' . ucfirst($leaveRequest->jenis) . ' telah disetujui dan dicatat pada rekap absensi.');
+            ->with('success', 'Permohonan ' . ucfirst($leaveRequest->jenis) . ' telah disetujui. Administrator dapat mencatatnya ke rekap kehadiran.');
     }
 
     /**
-     * Menolak permohonan izin.
+     * Kepala Bidang menolak pengajuan pegawai di unitnya.
      */
     public function reject(Request $request, LeaveRequest $leaveRequest): RedirectResponse
     {
-        $leaveRequest->update([
-            'status' => 'ditolak',
-            'approved_by' => auth()->id(),
-            'approved_at' => Carbon::now(),
+        $user = $request->user();
+        $leaveRequest->loadMissing('employee');
+
+        if (!in_array($leaveRequest->employee?->unit_id, $user->managedUnitIds(), true)) {
+            abort(403, 'Anda hanya berwenang menolak pengajuan pegawai di unit kerja Anda.');
+        }
+
+        $validated = $request->validate([
+            'rejection_reason' => ['nullable', 'string', 'max:500'],
         ]);
 
-        // Audit Trail log
-        \App\Models\AuditLog::record(
-            auth()->id(),
+        $leaveRequest->update([
+            'status' => 'ditolak',
+            'approved_by' => $user->id,
+            'approved_at' => Carbon::now(),
+            'rejection_reason' => $validated['rejection_reason'] ?? null,
+        ]);
+
+        AuditLog::record(
+            $user->id,
             'reject_leave',
             LeaveRequest::class,
             $leaveRequest->id,
             [
                 'employee_id' => $leaveRequest->employee_id,
                 'jenis' => $leaveRequest->jenis,
+                'rejection_reason' => $leaveRequest->rejection_reason,
             ]
         );
 
         return redirect()->back()
             ->with('success', 'Permohonan ' . ucfirst($leaveRequest->jenis) . ' telah ditolak.');
+    }
+
+    /**
+     * Administrator memeriksa kelengkapan pengajuan dan mencatatnya ke rekap kehadiran.
+     */
+    public function check(Request $request, LeaveRequest $leaveRequest): RedirectResponse
+    {
+        $user = $request->user();
+
+        DB::transaction(function () use ($leaveRequest, $user) {
+            $leaveRequest->update([
+                'checked_by' => $user->id,
+                'checked_at' => Carbon::now(),
+            ]);
+
+            if ($leaveRequest->status === 'disetujui') {
+                $period = CarbonPeriod::create($leaveRequest->tanggal_mulai, $leaveRequest->tanggal_selesai);
+                $keteranganText = ucfirst($leaveRequest->jenis) . ' (' . $leaveRequest->alasan . ')';
+
+                foreach ($period as $date) {
+                    $tanggalStr = $date->toDateString();
+
+                    $attendance = Attendance::where('employee_id', $leaveRequest->employee_id)
+                        ->whereDate('tanggal', $tanggalStr)
+                        ->first();
+
+                    if ($attendance) {
+                        $attendance->update([
+                            'status' => $leaveRequest->jenis,
+                            'keterangan' => $keteranganText,
+                        ]);
+                    } else {
+                        Attendance::create([
+                            'employee_id' => $leaveRequest->employee_id,
+                            'tanggal' => $tanggalStr,
+                            'status' => $leaveRequest->jenis,
+                            'keterangan' => $keteranganText,
+                        ]);
+                    }
+                }
+            }
+
+            AuditLog::record(
+                $user->id,
+                $leaveRequest->status === 'disetujui' ? 'check_and_sync_leave' : 'check_leave',
+                LeaveRequest::class,
+                $leaveRequest->id,
+                [
+                    'employee_id' => $leaveRequest->employee_id,
+                    'status' => $leaveRequest->status,
+                ]
+            );
+        });
+
+        $msg = $leaveRequest->status === 'disetujui'
+            ? 'Kelengkapan diperiksa dan permohonan telah dicatat ke rekap kehadiran.'
+            : 'Kelengkapan berkas permohonan telah diperiksa. Menunggu persetujuan Kepala Bidang.';
+
+        return redirect()->back()->with('success', $msg);
     }
 }

@@ -119,6 +119,8 @@
                             <span class="text-slate-800 dark:text-slate-200 font-semibold truncate max-w-[120px] xs:max-w-[180px] sm:max-w-none">
                                 @if(request()->routeIs('dashboard'))
                                     Dashboard
+                                @elseif(request()->routeIs('admin.users.*'))
+                                    Kelola Akun & Hak Akses
                                 @elseif(request()->routeIs('admin.employees.*'))
                                     Kelola Data PPPK
                                 @elseif(request()->routeIs('admin.units.*'))
@@ -189,7 +191,7 @@
                                             {{ Auth::user()->name }}
                                         </p>
                                         <p class="text-[10px] text-slate-400 dark:text-slate-500 uppercase leading-none font-medium">
-                                            {{ Auth::user()->role === 'admin' ? 'Administrator' : 'PPPK' }}
+                                            {{ Auth::user()->roleLabel() }}
                                         </p>
                                     </div>
                                     <svg class="w-3.5 h-3.5 text-slate-400 shrink-0 ml-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">

@@ -18,44 +18,88 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::middleware(['auth', 'role:admin'])
+Route::middleware(['auth', 'role:admin,kepala_bidang,kepala_dinas'])
     ->prefix('admin')
     ->group(function () {
 
-        Route::patch('/employees/{employee}/toggle-status', [
-            \App\Http\Controllers\Admin\EmployeeController::class,
-            'toggleStatus'
-        ])->name('admin.employees.toggle-status');
+        // Master Data, Kelola Akun & Konfigurasi Teknis - Khusus Administrator
+        Route::middleware('role:admin')->group(function () {
+            Route::patch('/users/{user}/toggle-status', [
+                \App\Http\Controllers\Admin\UserController::class,
+                'toggleStatus'
+            ])->name('admin.users.toggle-status');
 
-        Route::resource('employees', \App\Http\Controllers\Admin\EmployeeController::class)
-            ->names('admin.employees');
+            Route::resource('users', \App\Http\Controllers\Admin\UserController::class)
+                ->except(['show'])
+                ->names('admin.users');
 
-        Route::patch('/units/{unit}/toggle-status', [
-            \App\Http\Controllers\Admin\UnitController::class,
-            'toggleStatus'
-        ])->name('admin.units.toggle-status');
+            Route::patch('/employees/{employee}/toggle-status', [
+                \App\Http\Controllers\Admin\EmployeeController::class,
+                'toggleStatus'
+            ])->name('admin.employees.toggle-status');
 
-        Route::resource('units', \App\Http\Controllers\Admin\UnitController::class)
-            ->names('admin.units');
+            Route::resource('employees', \App\Http\Controllers\Admin\EmployeeController::class)
+                ->names('admin.employees');
 
-        Route::patch('/lokasi-kantor/{lokasiKantor}/toggle-status', [
-            \App\Http\Controllers\Admin\OfficeLocationController::class,
-            'toggleStatus'
-        ])->name('admin.office-locations.toggle-status');
+            Route::patch('/units/{unit}/toggle-status', [
+                \App\Http\Controllers\Admin\UnitController::class,
+                'toggleStatus'
+            ])->name('admin.units.toggle-status');
 
-        Route::resource('lokasi-kantor', \App\Http\Controllers\Admin\OfficeLocationController::class)
-            ->parameters(['lokasi-kantor' => 'lokasiKantor'])
-            ->names('admin.office-locations');
+            Route::resource('units', \App\Http\Controllers\Admin\UnitController::class)
+                ->names('admin.units');
 
-        Route::patch('/jadwal-kerja/{jadwalKerja}/toggle-status', [
-            \App\Http\Controllers\Admin\WorkScheduleController::class,
-            'toggleStatus'
-        ])->name('admin.work-schedules.toggle-status');
+            Route::patch('/lokasi-kantor/{lokasiKantor}/toggle-status', [
+                \App\Http\Controllers\Admin\OfficeLocationController::class,
+                'toggleStatus'
+            ])->name('admin.office-locations.toggle-status');
 
-        Route::resource('jadwal-kerja', \App\Http\Controllers\Admin\WorkScheduleController::class)
-            ->parameters(['jadwal-kerja' => 'jadwalKerja'])
-            ->names('admin.work-schedules');
+            Route::resource('lokasi-kantor', \App\Http\Controllers\Admin\OfficeLocationController::class)
+                ->parameters(['lokasi-kantor' => 'lokasiKantor'])
+                ->names('admin.office-locations');
 
+            Route::patch('/jadwal-kerja/{jadwalKerja}/toggle-status', [
+                \App\Http\Controllers\Admin\WorkScheduleController::class,
+                'toggleStatus'
+            ])->name('admin.work-schedules.toggle-status');
+
+            Route::resource('jadwal-kerja', \App\Http\Controllers\Admin\WorkScheduleController::class)
+                ->parameters(['jadwal-kerja' => 'jadwalKerja'])
+                ->names('admin.work-schedules');
+
+            Route::patch('/pengajuan-izin/{leaveRequest}/check', [
+                \App\Http\Controllers\Admin\LeaveRequestController::class,
+                'check'
+            ])->name('admin.leave-requests.check');
+        });
+
+        // Persetujuan Pengajuan Izin/Sakit/Cuti - Khusus Kepala Bidang (Unitnya)
+        Route::middleware('role:kepala_bidang')->group(function () {
+            Route::patch('/pengajuan-izin/{leaveRequest}/approve', [
+                \App\Http\Controllers\Admin\LeaveRequestController::class,
+                'approve'
+            ])->name('admin.leave-requests.approve');
+
+            Route::patch('/pengajuan-izin/{leaveRequest}/reject', [
+                \App\Http\Controllers\Admin\LeaveRequestController::class,
+                'reject'
+            ])->name('admin.leave-requests.reject');
+        });
+
+        // Daftar & Detail Pengajuan Izin - Administrator dan Kepala Bidang
+        Route::middleware('role:admin,kepala_bidang')->group(function () {
+            Route::get('/pengajuan-izin', [
+                \App\Http\Controllers\Admin\LeaveRequestController::class,
+                'index'
+            ])->name('admin.leave-requests.index');
+
+            Route::get('/pengajuan-izin/{leaveRequest}', [
+                \App\Http\Controllers\Admin\LeaveRequestController::class,
+                'show'
+            ])->name('admin.leave-requests.show');
+        });
+
+        // Monitoring, Rekapitulasi & Laporan - Administrator, Kepala Bidang (per unit), dan Kepala Dinas (read-only)
         Route::get('/absensi', [
             \App\Http\Controllers\Admin\AttendanceMonitoringController::class,
             'index'
@@ -70,16 +114,6 @@ Route::middleware(['auth', 'role:admin'])
             \App\Http\Controllers\Admin\GpsMonitoringController::class,
             'index'
         ])->name('admin.gps-monitoring.index');
-
-        Route::patch('/pengajuan-izin/{leaveRequest}/approve', [
-            \App\Http\Controllers\Admin\LeaveRequestController::class,
-            'approve'
-        ])->name('admin.leave-requests.approve');
-
-        Route::patch('/pengajuan-izin/{leaveRequest}/reject', [
-            \App\Http\Controllers\Admin\LeaveRequestController::class,
-            'reject'
-        ])->name('admin.leave-requests.reject');
 
         Route::get('/rekap', [
             \App\Http\Controllers\Admin\RecapController::class,
@@ -100,16 +134,6 @@ Route::middleware(['auth', 'role:admin'])
             \App\Http\Controllers\Admin\ReportController::class,
             'exportExcel'
         ])->name('admin.reports.export-excel');
-
-        Route::get('/pengajuan-izin', [
-            \App\Http\Controllers\Admin\LeaveRequestController::class,
-            'index'
-        ])->name('admin.leave-requests.index');
-
-        Route::get('/pengajuan-izin/{leaveRequest}', [
-            \App\Http\Controllers\Admin\LeaveRequestController::class,
-            'show'
-        ])->name('admin.leave-requests.show');
 
     });
 

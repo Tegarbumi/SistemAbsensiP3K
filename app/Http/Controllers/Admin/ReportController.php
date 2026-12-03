@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Attendance;
 use App\Models\Employee;
 use App\Models\Unit;
+use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
@@ -16,13 +17,25 @@ class ReportController extends Controller
 {
     public function index(Request $request)
     {
+        $user = $request->user();
+        $isKabid = $user->role === 'kepala_bidang';
+        $managedUnitIds = $isKabid ? $user->managedUnitIds() : [];
+
         $selectedMonth = (int) $request->input('month', now()->month);
         $selectedYear = (int) $request->input('year', now()->year);
         $selectedUnitId = $request->input('unit_id');
         $selectedEmployeeId = $request->input('employee_id');
 
-        $units = Unit::orderBy('nama')->get();
-        $employees = Employee::where('status', true)->orderBy('nama')->get();
+        $unitsQuery = Unit::orderBy('nama');
+        $employeesQuery = Employee::where('status', true)->orderBy('nama');
+
+        if ($isKabid) {
+            $unitsQuery->whereIn('id', $managedUnitIds);
+            $employeesQuery->whereIn('unit_id', $managedUnitIds);
+        }
+
+        $units = $unitsQuery->get();
+        $employees = $employeesQuery->get();
 
         $months = [
             1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
@@ -43,12 +56,20 @@ class ReportController extends Controller
 
     protected function getReportData(Request $request): array
     {
+        $user = $request->user();
+        $isKabid = $user->role === 'kepala_bidang';
+        $managedUnitIds = $isKabid ? $user->managedUnitIds() : [];
+
         $selectedMonth = (int) $request->input('month', now()->month);
         $selectedYear = (int) $request->input('year', now()->year);
         $selectedUnitId = $request->input('unit_id');
         $selectedEmployeeId = $request->input('employee_id');
 
         $employeeQuery = Employee::with(['unit'])->where('status', true);
+
+        if ($isKabid) {
+            $employeeQuery->whereIn('unit_id', $managedUnitIds);
+        }
 
         if ($selectedUnitId) {
             $employeeQuery->where('unit_id', $selectedUnitId);
@@ -114,13 +135,19 @@ class ReportController extends Controller
             9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember',
         ];
 
+        $selectedUnit = $selectedUnitId ? Unit::with('kepala')->find($selectedUnitId) : null;
+        $kepalaDinas = User::where('role', 'kepala_dinas')->where('is_active', true)->first();
+        $kepalaBidang = $isKabid ? $user : $selectedUnit?->kepala;
+
         return [
             'recap' => $recap,
             'month' => $selectedMonth,
             'year' => $selectedYear,
             'monthName' => $monthNames[$selectedMonth],
             'workingDays' => $workingDays,
-            'unitName' => $selectedUnitId ? (Unit::find($selectedUnitId)?->nama ?? 'Semua Unit') : 'Semua Unit',
+            'unitName' => $selectedUnit?->nama ?? ($isKabid ? 'Unit Kerja Kepala Bidang' : 'Semua Unit'),
+            'kepalaDinas' => $kepalaDinas,
+            'kepalaBidang' => $kepalaBidang,
         ];
     }
 

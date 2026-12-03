@@ -17,11 +17,18 @@ class GpsMonitoringController extends Controller
      */
     public function index(Request $request): View
     {
+        $user = $request->user();
+        $isKabid = $user->role === 'kepala_bidang';
+        $managedUnitIds = $isKabid ? $user->managedUnitIds() : [];
+
         $selectedDate = $request->input('tanggal', Carbon::today()->toDateString());
         $unitId = $request->input('unit_id');
 
         // Ambil lokasi kantor aktif
         $officeLocationsQuery = OfficeLocation::with('unit')->where('status', true);
+        if ($isKabid) {
+            $officeLocationsQuery->whereIn('unit_id', $managedUnitIds);
+        }
         if ($unitId) {
             $officeLocationsQuery->where(function ($q) use ($unitId) {
                 $q->where('unit_id', $unitId)->orWhereNull('unit_id');
@@ -36,6 +43,10 @@ class GpsMonitoringController extends Controller
                 $q->whereNotNull('latitude_masuk')
                   ->orWhereNotNull('latitude_pulang');
             });
+
+        if ($isKabid) {
+            $attendanceQuery->whereHas('employee', fn ($q) => $q->whereIn('unit_id', $managedUnitIds));
+        }
 
         if ($unitId) {
             $attendanceQuery->whereHas('employee', function ($q) use ($unitId) {
@@ -81,7 +92,11 @@ class GpsMonitoringController extends Controller
             }
         }
 
-        $units = Unit::where('status', true)->orderBy('nama', 'asc')->get();
+        $unitsQuery = Unit::where('status', true)->orderBy('nama', 'asc');
+        if ($isKabid) {
+            $unitsQuery->whereIn('id', $managedUnitIds);
+        }
+        $units = $unitsQuery->get();
         $formattedDate = Carbon::parse($selectedDate)->locale('id')->isoFormat('dddd, D MMMM Y');
 
         return view('admin.gps-monitoring.index', [

@@ -135,11 +135,20 @@
     </table>
 
     <div class="footer">
+        @if(!empty($kepalaBidang))
+            <div class="signature" style="float: left;">
+                <p>Mengetahui,</p>
+                <p style="margin-bottom: 50px;">Kepala Bidang<br>{{ $unitName }}</p>
+                <p style="font-weight: bold; text-decoration: underline;">{{ $kepalaBidang->name }}</p>
+                <p style="font-size: 10px;">NIP. {{ $kepalaBidang->nip ?: '..................................................' }}</p>
+            </div>
+        @endif
+
         <div class="signature">
             <p>Subang, {{ now()->translatedFormat('d F Y') }}</p>
             <p style="margin-bottom: 50px;">Kepala Dinas Kearsipan dan Perpustakaan<br>Kabupaten Subang</p>
-            <p style="font-weight: bold; text-decoration: underline;">( .................................................. )</p>
-            <p style="font-size: 10px;">NIP. ..................................................</p>
+            <p style="font-weight: bold; text-decoration: underline;">{{ $kepalaDinas?->name ?? '( .................................................. )' }}</p>
+            <p style="font-size: 10px;">NIP. {{ $kepalaDinas?->nip ?: '..................................................' }}</p>
         </div>
         <div style="clear: both;"></div>
     </div>

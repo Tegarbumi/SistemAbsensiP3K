@@ -232,134 +232,104 @@
                 </div>
             </div>
 
-            {{-- Grid Kamera & GPS Lokasi (2 Kolom di Desktop, 1 Kolom di Mobile) --}}
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-                
-                {{-- CAMERA SECTION --}}
-                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 p-4 sm:p-6 shadow-xs transition-colors duration-200 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-700/80">
-                            <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                                Verifikasi Swafoto (Selfie)
-                            </h4>
-                            <span class="text-[11px] text-slate-400 dark:text-slate-500">Kamera Depan</span>
-                        </div>
-                        
-                        <!-- Viewfinder Container -->
-                        <div class="relative w-full max-w-[280px] xs:max-w-xs sm:max-w-sm mx-auto aspect-[3/4] bg-slate-900 rounded-2xl overflow-hidden border-2 border-slate-300 dark:border-slate-700 flex items-center justify-center shadow-md">
-                            <video id="camera-video" class="absolute inset-0 w-full h-full object-cover transform scale-x-[-1]" autoplay playsinline></video>
-                            <img id="camera-preview" class="absolute inset-0 w-full h-full object-cover hidden" alt="Preview Foto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {{-- Camera Section --}}
+                    <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                        <div class="p-6">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-4">Foto Selfie</h4>
                             
-                            <!-- Loading state -->
-                            <div id="camera-loading" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/80 text-white p-4 hidden">
-                                <svg class="animate-spin h-8 w-8 text-blue-500 mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                </svg>
-                                <p class="text-xs font-medium text-slate-300">Menghubungkan kamera...</p>
-                            </div>
-
-                            <!-- Error state -->
-                            <div id="camera-error" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-rose-950/90 text-white hidden">
-                                <svg class="h-10 w-10 text-rose-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                                </svg>
-                                <p class="text-xs font-semibold text-rose-200" id="camera-error-text">Gagal mengakses kamera</p>
-                                <button onclick="startCamera()" class="mt-3 px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold shadow-xs transition">Coba Lagi</button>
+                            <div class="relative w-full max-w-sm mx-auto aspect-[3/4] bg-gray-200 rounded-xl overflow-hidden border-2 border-gray-300 flex items-center justify-center shadow-inner">
+                                <video id="camera-video" class="absolute inset-0 w-full h-full object-cover transform scale-x-[-1]" autoplay playsinline></video>
+                                <img id="camera-preview" class="absolute inset-0 w-full h-full object-cover hidden" alt="Preview Foto">
+                                <div id="camera-loading" class="absolute inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 hidden">
+                                    <svg class="animate-spin h-8 w-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </div>
+                                <div id="camera-error" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-red-50 hidden">
+                                    <svg class="h-10 w-10 text-red-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                    <p class="text-sm text-red-600 font-medium" id="camera-error-text">Gagal mengakses kamera</p>
+                                    <button onclick="startCamera()" class="mt-3 px-3 py-1 bg-red-100 text-red-700 rounded-md text-sm hover:bg-red-200 transition">Coba Lagi</button>
+                                </div>
+                                
+                                <canvas id="camera-canvas" class="hidden"></canvas>
                             </div>
                             
-                            <canvas id="camera-canvas" class="hidden"></canvas>
+                            <div class="mt-6 flex justify-center space-x-4">
+                                <button id="btn-capture" onclick="capturePhoto()" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow transition font-medium">
+                                    Ambil Foto
+                                </button>
+                                <button id="btn-retake" onclick="retakePhoto()" class="px-6 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-lg shadow transition font-medium hidden">
+                                    Ambil Ulang
+                                </button>
+                            </div>
                         </div>
                     </div>
-                    
-                    <!-- Tombol Pengambilan Foto -->
-                    <div class="mt-5 w-full max-w-[280px] xs:max-w-xs sm:max-w-sm mx-auto flex flex-col gap-2">
-                        <button id="btn-capture" onclick="capturePhoto()" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xs transition font-semibold text-sm cursor-pointer">
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            </svg>
-                            <span>Ambil Foto Selfie</span>
-                        </button>
-                        <button id="btn-retake" onclick="retakePhoto()" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-700 hover:bg-slate-800 text-white rounded-xl shadow-xs transition font-semibold text-sm cursor-pointer hidden">
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                            </svg>
-                            <span>Ambil Ulang Foto</span>
-                        </button>
-                    </div>
-                </div>
 
-                {{-- GPS & MAP SECTION --}}
-                <div class="space-y-4 sm:space-y-6">
-                    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 p-4 sm:p-6 shadow-xs transition-colors duration-200">
-                        <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-100 dark:border-slate-700/80">
-                            <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                                Lokasi GPS & Peta Presensi
-                            </h4>
-                            <button onclick="getLocation()" class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-slate-700 rounded-lg border border-blue-200/60 dark:border-slate-700 transition">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-                                <span>Perbarui</span>
-                            </button>
-                        </div>
-                        
-                        <!-- Loading GPS -->
-                        <div id="gps-loading" class="flex flex-col items-center justify-center py-6 text-center">
-                            <svg class="animate-spin h-7 w-7 text-blue-600 dark:text-blue-400 mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Mendeteksi koordinat satelit GPS...</p>
-                        </div>
-                        
-                        <!-- GPS Error -->
-                        <div id="gps-error" class="hidden bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 p-3.5 rounded-xl mb-3">
-                            <p class="text-xs text-rose-700 dark:text-rose-300 font-medium" id="gps-error-text">Gagal mendapatkan lokasi.</p>
-                        </div>
-                        
-                        <!-- GPS Data Grid (4 Mini Tiles) -->
-                        <div id="gps-data" class="hidden space-y-3">
-                            <div class="grid grid-cols-2 gap-2 sm:gap-3 text-xs">
-                                <div class="bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
-                                    <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-semibold block">Latitude</span>
-                                    <span class="font-mono font-bold text-slate-800 dark:text-slate-200 text-xs sm:text-sm mt-0.5 block truncate" id="val-lat">-</span>
+                    {{-- GPS Section & Actions --}}
+                    <div class="space-y-6">
+                        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                            <div class="p-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h4 class="text-lg font-semibold text-gray-800">Lokasi Anda</h4>
+                                    <button onclick="getLocation()" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium flex items-center">
+                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                        Perbarui
+                                    </button>
                                 </div>
-                                <div class="bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
-                                    <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-semibold block">Longitude</span>
-                                    <span class="font-mono font-bold text-slate-800 dark:text-slate-200 text-xs sm:text-sm mt-0.5 block truncate" id="val-lng">-</span>
+                                
+                                <div id="gps-loading" class="flex flex-col items-center justify-center py-8">
+                                    <svg class="animate-spin h-8 w-8 text-indigo-500 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                    <p class="text-gray-500 text-sm">Mencari lokasi Anda...</p>
                                 </div>
-                                <div class="bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
-                                    <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-semibold block">Akurasi GPS</span>
-                                    <span class="font-bold text-slate-800 dark:text-slate-200 text-xs sm:text-sm mt-0.5 block"><span id="val-acc">-</span> meter</span>
+                                
+                                <div id="gps-error" class="hidden bg-red-50 border-l-4 border-red-500 p-4 rounded-md mb-4">
+                                    <p class="text-sm text-red-700 font-medium" id="gps-error-text">Gagal mendapatkan lokasi.</p>
                                 </div>
-                                <div class="bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
-                                    <span class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-semibold block">Jarak ke Kantor</span>
-                                    <span class="font-bold text-slate-800 dark:text-slate-200 text-xs sm:text-sm mt-0.5 block"><span id="val-dist">-</span> meter</span>
-                                </div>
-                            </div>
-                            
-                            <!-- Radius Status Bar -->
-                            <div class="pt-2 border-t border-slate-100 dark:border-slate-700/80">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <span class="text-xs text-slate-600 dark:text-slate-400 font-medium">Status Validasi Radius:</span>
-                                    <span id="radius-status" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300">Menunggu Lokasi</span>
-                                </div>
-                                <div class="flex flex-wrap items-center justify-between mt-2 text-[11px] text-slate-500 dark:text-slate-400 gap-2">
-                                    <a id="btn-sharelok-gmaps" href="#" target="_blank" class="hidden inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline font-semibold">
-                                        <svg class="w-3.5 h-3.5 mr-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                                        Buka Titik di Google Maps
-                                    </a>
-                                    <span class="ml-auto" id="radius-mode-info">
-                                        @if($isDinasLapangan)
-                                            Mode: Bebas Radius (Dinas Lapangan)
-                                        @else
-                                            Maksimal radius: {{ $officeLocation ? $officeLocation->radius_meter : 100 }} meter
-                                        @endif
-                                    </span>
-                                </div>
-                            </div>
+                                
+                                <div id="gps-data" class="hidden">
+                                    <div class="grid grid-cols-2 gap-y-4 gap-x-2 text-sm">
+                                        <div>
+                                            <p class="text-gray-500">Latitude</p>
+                                            <p class="font-medium text-gray-800" id="val-lat">-</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-gray-500">Longitude</p>
+                                            <p class="font-medium text-gray-800" id="val-lng">-</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-gray-500">Akurasi GPS</p>
+                                            <p class="font-medium text-gray-800"><span id="val-acc">-</span> meter</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-gray-500">Jarak dari Kantor</p>
+                                            <p class="font-medium text-gray-800"><span id="val-dist">-</span> meter</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 pt-4 border-t border-gray-100">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-sm text-gray-600">Status Jarak / Lokasi:</span>
+                                            <span id="radius-status" class="px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-600">Menunggu Lokasi</span>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-2 text-xs text-gray-500">
+                                            <a id="btn-sharelok-gmaps" href="#" target="_blank" class="hidden inline-flex items-center text-indigo-600 hover:text-indigo-800 font-semibold">
+                                                <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                                Buka Sharelok di Google Maps
+                                            </a>
+                                            <span class="ml-auto" id="radius-mode-info">
+                                                @if($isDinasLapangan)
+                                                    Mode: Bebas Radius (Dinas Lapangan)
+                                                @else
+                                                    Maksimal radius: {{ $officeLocation ? $officeLocation->radius_meter : 100 }} meter
+                                                @endif
+                                            </span>
+                                        </div>
+                                    </div>
 
                             <!-- Input Keterangan Dinas Lapangan -->
                             <div id="lokasi-lapangan-wrapper" class="{{ $isDinasLapangan ? '' : 'hidden' }} pt-2 border-t border-slate-100 dark:border-slate-700/80">
@@ -393,69 +363,62 @@
                                 Tombol Aksi Presensi
                             </h4>
                         </div>
-                        
-                        <div id="action-alert" class="hidden mb-3 p-3 rounded-xl text-xs sm:text-sm"></div>
 
-                        <!-- 2 Large Touch Action Buttons -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                            <!-- Check In Button -->
-                            <div>
-                                <button id="btn-checkin" onclick="submitAttendance('check-in')" disabled class="relative w-full flex items-center justify-center py-3.5 sm:py-4 px-4 border border-transparent text-sm sm:text-base font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-40 disabled:cursor-not-allowed shadow-xs transition cursor-pointer">
-                                    <span id="text-checkin" class="flex items-center gap-2">
-                                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
-                                        </svg>
-                                        <span>Absen Masuk</span>
-                                    </span>
-                                    <svg id="spinner-checkin" class="hidden animate-spin ml-2 h-5 w-5 text-white absolute right-4 top-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                    </svg>
-                                </button>
-                                @if($attendance)
-                                    <p class="text-[11px] text-center text-emerald-600 dark:text-emerald-400 font-semibold mt-1.5">
-                                        ✓ Tercatat Masuk ({{ $attendance->jam_masuk }})
-                                    </p>
-                                @endif
-                            </div>
-                            
-                            <!-- Check Out Button -->
-                            <div>
-                                <button id="btn-checkout" onclick="submitAttendance('check-out')" disabled class="relative w-full flex items-center justify-center py-3.5 sm:py-4 px-4 border border-transparent text-sm sm:text-base font-bold rounded-xl text-white bg-rose-600 hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-rose-500 disabled:opacity-40 disabled:cursor-not-allowed shadow-xs transition cursor-pointer">
-                                    <span id="text-checkout" class="flex items-center gap-2">
-                                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                                        </svg>
-                                        <span>Absen Pulang</span>
-                                    </span>
-                                    <svg id="spinner-checkout" class="hidden animate-spin ml-2 h-5 w-5 text-white absolute right-4 top-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                    </svg>
-                                </button>
+                        {{-- Action Buttons --}}
+                        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                            <div class="p-6">
+                                <h4 class="text-lg font-semibold text-gray-800 mb-4">Aksi</h4>
+                                
+                                <div id="action-alert" class="hidden mb-4 p-4 rounded-md text-sm"></div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <button id="btn-checkin" onclick="submitAttendance('check-in')" disabled class="relative w-full flex justify-center py-4 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed shadow transition">
+                                            <span id="text-checkin" class="text-lg">Absen Masuk</span>
+                                            <svg id="spinner-checkin" class="hidden animate-spin ml-2 h-5 w-5 text-white absolute right-4 top-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                            </svg>
+                                        </button>
+                                        @if($attendance)
+                                            <p class="text-xs text-center text-emerald-600 font-medium mt-2">
+                                                ✓ Sudah Absen Masuk ({{ $attendance->jam_masuk }})
+                                            </p>
+                                        @endif
+                                    </div>
+                                    
+                                    <div>
+                                        <button id="btn-checkout" onclick="submitAttendance('check-out')" disabled class="relative w-full flex justify-center py-4 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed shadow transition">
+                                            <span id="text-checkout" class="text-lg">Absen Pulang</span>
+                                            <svg id="spinner-checkout" class="hidden animate-spin ml-2 h-5 w-5 text-white absolute right-4 top-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                            </svg>
+                                        </button>
+                                        @if($attendance && $attendance->jam_pulang)
+                                            <p class="text-xs text-center text-blue-600 font-medium mt-2">
+                                                ✓ Sudah Absen Pulang ({{ $attendance->jam_pulang }})
+                                            </p>
+                                        @elseif(!$attendance)
+                                            <p class="text-xs text-center text-gray-500 mt-2">
+                                                Lakukan Absen Masuk terlebih dahulu
+                                            </p>
+                                        @endif
+                                    </div>
+                                </div>
+
                                 @if($attendance && $attendance->jam_pulang)
-                                    <p class="text-[11px] text-center text-blue-600 dark:text-blue-400 font-semibold mt-1.5">
-                                        ✓ Tercatat Pulang ({{ $attendance->jam_pulang }})
-                                    </p>
-                                @elseif(!$attendance)
-                                    <p class="text-[11px] text-center text-slate-400 dark:text-slate-500 mt-1.5">
-                                        Harap lakukan Absen Masuk terlebih dahulu
-                                    </p>
+                                    <div class="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg text-center text-sm text-blue-700 flex flex-col sm:flex-row items-center justify-between gap-2">
+                                        <span>Presensi hari ini telah lengkap (Absen Masuk & Pulang telah tercatat).</span>
+                                        <button type="button" onclick="openResetModal()" class="text-xs font-semibold text-blue-800 underline hover:text-blue-950 cursor-pointer whitespace-nowrap">
+                                            Koreksi / Absen Ulang
+                                        </button>
+                                    </div>
                                 @endif
                             </div>
                         </div>
-
-                        @if($attendance && $attendance->jam_pulang)
-                            <div class="mt-4 p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl text-center text-xs text-blue-700 dark:text-blue-300 flex flex-col sm:flex-row items-center justify-between gap-2">
-                                <span>Presensi hari ini telah lengkap (Absen Masuk & Pulang telah tercatat).</span>
-                                <button type="button" onclick="openResetModal()" class="font-semibold text-blue-800 dark:text-blue-200 underline hover:text-blue-950 dark:hover:text-white cursor-pointer whitespace-nowrap">
-                                    Koreksi / Absen Ulang
-                                </button>
-                            </div>
-                        @endif
                     </div>
                 </div>
-            </div>
 
             {{-- Modal Konfirmasi Absen Ulang --}}
             <div id="modal-reset-attendance" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 hidden backdrop-blur-xs p-4">
